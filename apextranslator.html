@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Translator</title>
+    <style>
+        body {
+            background: #0a0a0c;
+            color: #e0e0e6;
+            font-family: monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .box {
+            background: #121215;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #232329;
+            width: 100%;
+            max-width: 500px;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: #050507;
+            border: 1px solid #232329;
+            color: #e0e0e6;
+            padding: 10px;
+            box-sizing: border-box;
+            resize: none;
+            font-family: monospace;
+            font-size: 16px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #444450;
+        }
+        .div {
+            text-align: center;
+            margin: 10px 0;
+            color: #444450;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <textarea id="in" placeholder="Text / Cipher"></textarea>
+    <div class="div">⇆</div>
+    <textarea id="out" readonly placeholder="Result"></textarea>
+</div>
+
+<script>
+    const map = {
+        'A':'𐌱','B':'𐌵','C':'𐍁','D':'𐌿','E':'𐌷','F':'𐌼','G':'𐍂','H':'𐌾', 
+        'I':'𐌽','J':'𐍄','K':'𐌻','L':'𐌳','M':'𐍈','N':'𐌶','O':'𐌰','P':'𐌴', 
+        'Q':'𐌸','R':'𐍃','S':'𐌲','T':'𐌹','U':'𐍇','V':'𐌺','W':'𐍆','X':'𐌼', 
+        'Y':'𐍉','Z':'𐍊'
+    };
+    const rev = Object.fromEntries(Object.entries(map).map(([k, v]) => [v, k]));
+
+    document.getElementById('in').addEventListener('input', function() {
+        document.getElementById('out').value = Array.from(this.value).map(c => 
+            map[c.toUpperCase()] || rev[c]?.toLowerCase() || c
+        ).join('');
+    });
+</script>
+
+</body>
+</html>
